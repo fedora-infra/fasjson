@@ -1,0 +1,1 @@
+Fix the curl command shown in the Swagger UI docs (and its "Copy as cURL" action) so it includes the `--negotiate -u :` flags actually needed to authenticate, instead of a command that fails with an authorization error when pasted on the command line.
