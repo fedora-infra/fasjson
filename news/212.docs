@@ -1,0 +1,1 @@
+Document field masking (the `X-Fields` header), including which endpoints return a reduced set of fields by default.
