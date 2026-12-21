@@ -43,6 +43,32 @@ All list and search endpoints support pagination. Responses include pagination m
    }
 
 
+Field Masks
+~~~~~~~~~~~
+
+Every endpoint lets you select which fields are returned, so you only get the
+data you need. Send an ``X-Fields`` header with a comma-separated list of
+field names, wrapped in curly braces, to restrict the response to just those
+fields:
+
+::
+
+   $ curl --negotiate -u : -H "X-Fields: username,human_name" \
+       http://$(hostname)/fasjson/v1/users/admin/
+   {"result": {"username": "admin", "human_name": "Administrator"}}
+
+This also works on list and search endpoints, where it applies to every item
+in the ``result`` array.
+
+**Default field selection:** some endpoints only return a reduced set of
+fields unless you ask for more with ``X-Fields``. For example,
+``/v1/groups/<groupname>/members/`` and ``/v1/groups/<groupname>/sponsors/``
+only return ``username`` and ``uri`` by default, and
+``/v1/users/<username>/groups/`` only returns ``groupname`` and ``uri`` by
+default. Use ``X-Fields`` to request the fields you actually need from these
+endpoints, such as ``human_name`` or ``emails``.
+
+
 API Endpoints
 ~~~~~~~~~~~~~
 
